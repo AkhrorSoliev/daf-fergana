@@ -22,8 +22,7 @@ src/
 │   │   └── page.tsx              # Server wrapper → LibraryPageClient
 │   ├── oqituvchilar/
 │   │   ├── layout.tsx            # SEO metadata
-│   │   ├── page.tsx              # Server wrapper → TeachersPageClient
-│   │   └── [slug]/page.tsx       # Server wrapper → TeacherDetailClient
+│   │   └── page.tsx              # Server wrapper → TeachersPageClient
 │   ├── filiallar/
 │   │   └── page.tsx              # Server wrapper → BranchesPageClient
 │   ├── natijalar/
@@ -68,8 +67,7 @@ src/
 │   ├── courses/
 │   │   └── CoursesPageClient.tsx
 │   ├── teachers/
-│   │   ├── TeachersPageClient.tsx
-│   │   └── TeacherDetailClient.tsx
+│   │   └── TeachersPageClient.tsx
 │   ├── library/
 │   │   └── LibraryPageClient.tsx
 │   ├── results/
@@ -122,7 +120,6 @@ page.tsx (server) → imports → *Client.tsx ("use client")
 | `/blog/[slug]` | `components/blog/BlogPostClient.tsx` |
 | `/kurslar` | `components/courses/CoursesPageClient.tsx` |
 | `/oqituvchilar` | `components/teachers/TeachersPageClient.tsx` |
-| `/oqituvchilar/[slug]` | `components/teachers/TeacherDetailClient.tsx` |
 | `/library` | `components/library/LibraryPageClient.tsx` |
 | `/natijalar` | `components/results/ResultsPageClient.tsx` |
 | `/filiallar` | `components/branches/BranchesPageClient.tsx` |

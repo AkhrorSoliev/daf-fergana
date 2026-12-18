@@ -39,7 +39,7 @@ src/
 │   ├── blog/               # Blog pages
 │   ├── kurslar/            # Course listing
 │   ├── library/            # Books & materials
-│   ├── oqituvchilar/       # Teachers + [slug]
+│   ├── oqituvchilar/       # Teachers list (no profile pages)
 │   ├── filiallar/          # Branch locations
 │   ├── natijalar/          # Results gallery
 │   └── afzalliklar/        # 9 advantage sub-pages (all server components)
@@ -48,7 +48,7 @@ src/
 │   ├── ui/                 # shadcn/ui components
 │   ├── blog/               # BlogPageClient, BlogPostClient
 │   ├── courses/            # CoursesPageClient
-│   ├── teachers/           # TeachersPageClient, TeacherDetailClient
+│   ├── teachers/           # TeachersPageClient
 │   ├── library/            # LibraryPageClient
 │   ├── results/            # ResultsPageClient
 │   ├── branches/           # BranchesPageClient
@@ -81,7 +81,7 @@ src/
 - The root layout is async and wraps the app in `<SiteContentProvider>`; components read `useBranches()` and never import `branches` directly.
 - Every static route is ISR with a 10-minute revalidate.
 - Course prices are per branch × type (`Branch.prices`); course texts stay static in `courses.ts` (no `price`).
-- Branch slugs (`fergana`, `namangan`, `qarshi`) must match `teachers.ts` and `ERP_BRANCH_IDS`.
+- Branch slugs (`fergana`, `namangan`) must match `teachers.ts` and `ERP_BRANCH_IDS`.
 - Map iframes only load allowlisted Google/Yandex URLs (`isAllowedMapEmbed`) and are additionally limited by the `frame-src` CSP in `next.config.ts` — a new iframe source must be added there.
 
 ### Page Rendering Rules
@@ -91,7 +91,7 @@ src/
 - **Pure server components** (no client code): `/`, all `/afzalliklar/*` pages
 - **Server wrappers + client children**: `/blog`, `/kurslar`, `/library`, `/oqituvchilar`, `/filiallar`, `/natijalar`
   - Page.tsx = thin server wrapper → imports `*Client.tsx` from `components/`
-- **Dynamic routes**: `/blog/[slug]`, `/oqituvchilar/[slug]` (server-rendered on demand)
+- **Dynamic routes**: `/blog/[slug]` (server-rendered on demand)
 
 ### i18n Pattern
 
@@ -132,7 +132,7 @@ All lead forms use the same flow:
 ERP_API_URL            # ERP base URL
 ERP_WEBSITE_LEADS_KEY  # = ERP's WEBSITE_LEADS_KEY
 ERP_WEBSITE_CONTENT_KEY  # = ERP's WEBSITE_CONTENT_KEY (server only, never NEXT_PUBLIC_)
-ERP_BRANCH_IDS         # fergana:1,namangan:2,qarshi:3 — slug → ERP Branch.id; matches ERP data to a base branch when the ERP has no slug for it, and routes a lead when the live list has no id for the chosen branch; no default branch; must stay set in prod
+ERP_BRANCH_IDS         # fergana:1,namangan:2,qarshi:3 (qarshi is no longer on the site; kept so a lead from a stale page still routes) — slug → ERP Branch.id; matches ERP data to a base branch when the ERP has no slug for it, and routes a lead when the live list has no id for the chosen branch; no default branch; must stay set in prod
 ```
 
 ERP_API_URL + ERP_WEBSITE_CONTENT_KEY must be present in Vercel BEFORE the build. If they are missing at build time every page is prerendered from the base list with no revalidation until the next deploy.

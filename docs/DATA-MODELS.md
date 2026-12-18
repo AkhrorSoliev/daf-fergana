@@ -50,47 +50,22 @@ getCourseById(id: string): Course | undefined
 type Teacher = {
   slug: string;          // URL uchun: "herr-jamsher"
   name: string;          // "Jamsher Murtazoxonov"
-  degree: "Bachelor" | "Master";
-  level: string;         // "C1", "B2"
-  bio: { uz: string; de: string };
+  degree?: "Bachelor" | "Master";  // ma'lum bo'lmasa kartada faqat filial
+  branch: "fergana";
 };
 ```
 
-### O'qituvchilar (10+)
-
-| Slug | Ism | Daraja | Level |
-|------|-----|--------|-------|
-| herr-jamsher | Jamsher Murtazoxonov | Master | C1 |
-| herr-eldor | Eldor Khaydaraliyev | Bachelor | C1 |
-| herr-ulugbek | Ulug'bek Akhmadjonov | Bachelor | B2 |
-| frau-feruza | Feruza Mamazulinova | Master | C1 |
-| frau-iroda | Iroda Kurbanova | Bachelor | C1 |
-| frau-saida | Saida Mustafoyeva | Bachelor | C1 |
-| herr-umarov | Musinjon Umarov | Bachelor | C1 |
-| frau-gulnoza | Gulnoza | Bachelor | B2 |
-| frau-yoqutxon | Yoqutxon | Bachelor | B2 |
-| herr-doston | Doston | Bachelor | B2 |
-| frau-sakina | Sakina | Bachelor | B2 |
+Ro'yxat: `src/data/teachers.ts`. Alohida ustoz sahifasi yo'q, eski havolalar `/oqituvchilar` ga yo'naltiriladi (`next.config.ts`).
 
 ### Rasm qoidalari
 
-- Asosiy: `/lehrer/{slug}.png`
-- Istisnolar:
-  - `herr-umarov` → `/lehrer/herr-musinjon.png`
-  - `herr-doston` → `/lehrer/herr-doston.jpg`
-  - `frau-sakina` → `/lehrer/frau-sakina.jpg`
-
-### Helper funksiya
-
-```typescript
-getTeacherBySlug(slug: string): Teacher | undefined
-```
+- Farg'ona: `/lehrer/{slug}.jpg` (4:5, 960×1200)
 
 ---
 
 ## Filiallar
 
-Manba — ERP: `getBranches()` (server, `src/lib/site-content.ts`) va komponentlarda `useBranches()`. `src/data/branches.ts` — 3 filialli ASOSIY ro'yxat (narxlar: 450 000 so'm / 740 000 so'm / 100 $); endi u faqat zaxira emas.
+Manba — ERP: `getBranches()` (server, `src/lib/site-content.ts`) va komponentlarda `useBranches()`. `src/data/branches.ts` — 2 filialli ASOSIY ro'yxat (narxlar: 450 000 so'm / 740 000 so'm / 100 $); endi u faqat zaxira emas.
 
 Qoida (`mergeBranches()`, `src/lib/site-content-parse.ts`): ERP ma'lumoti asosiy ro'yxat ustiga maydon-maydon qo'yiladi.
 
@@ -105,7 +80,7 @@ Qoida (`mergeBranches()`, `src/lib/site-content-parse.ts`): ERP ma'lumoti asosiy
 
 ```typescript
 type SiteBranch = {
-  id: string;                    // slug: "fergana", "namangan", "qarshi"
+  id: string;                    // slug: "fergana", "namangan"
   erpId?: number;                // ERP Branch.id — lid shu filialga ketadi
   city: { uz: string; de: string };
   name?: string;                 // ixtiyoriy
@@ -155,7 +130,7 @@ type BlogPost = {
 | Slug | Muallif | Sana |
 |------|---------|------|
 | nemis-tilini-samarali-orgatish-metodlari | Herr Jamsher | — |
-| goethe-imtihoniga-tayyorlanish-rejasi | Frau Feruza | — |
+| goethe-imtihoniga-tayyorlanish-rejasi | DaF Sprachzentrum | — |
 | sofligini-saqlagan-grammatika-odati | Herr Eldor | — |
 
 ### Helper funksiya

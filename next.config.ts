@@ -42,6 +42,12 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // Teacher profile pages were removed; old links go to the list.
+      { source: "/oqituvchilar/:slug", destination: "/oqituvchilar", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

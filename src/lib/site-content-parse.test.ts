@@ -500,13 +500,13 @@ test("production-shaped answer: ERP with almost nothing filled leaves the site a
   const env = "fergana:1,namangan:2,qarshi:3";
   const out = mergeBranches(real, parseSiteContent(body)!, env);
 
-  assert.deepEqual(out.map((b) => [b.id, b.erpId]), [["fergana", 1], ["namangan", 2], ["qarshi", 3]]);
+  assert.deepEqual(out.map((b) => [b.id, b.erpId]), [["fergana", 1], ["namangan", 2]]);
   const without = (b: SiteBranch, ...keys: string[]) => {
     const c: Record<string, unknown> = { ...b };
     for (const k of ["erpId", ...keys]) delete c[k];
     return c;
   };
-  const [fe, na, qa] = out;
+  const [fe, na] = out;
   assert.deepEqual(without(fe, "prices"), without(real[0], "prices"));
   assert.deepEqual(fe.prices, {
     Standard: { amount: 300000, currency: "UZS" },
@@ -514,11 +514,10 @@ test("production-shaped answer: ERP with almost nothing filled leaves the site a
     Individual: { amount: 200, currency: "USD" },
   });
   assert.deepEqual(without(na), without(real[1]));
-  assert.deepEqual(without(qa, "phones"), without(real[2], "phones"));
-  assert.deepEqual(qa.phones, ["+998 99 668 25 18"]);
 
   assert.equal(resolveErpBranchId("fergana", out, env), 1);
   assert.equal(resolveErpBranchId("namangan", out, env), 2);
+  // Removed from the site, but a lead from a stale page still reaches it.
   assert.equal(resolveErpBranchId("qarshi", out, env), 3);
   assert.equal(resolveErpBranchId("tashkent", out, env), null);
   assert.deepEqual(real, realBefore);

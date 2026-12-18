@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "O'qituvchilarimiz",
   description:
-    "Tajribali ustozlar jamoasi: biografiya, tajriba va yo'nalishlar. O'qituvchilarimiz bilan tanishing.",
+    "Tajribali ustozlar jamoasi. O'qituvchilarimiz bilan tanishing.",
   alternates: { canonical: "/oqituvchilar" },
 };
 

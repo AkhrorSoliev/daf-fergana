@@ -29,15 +29,9 @@ export const uz = {
       "Tajribali ustozlarimiz bilan nemis tilini samarali va zavq bilan o'rganing",
     badge: "Professional jamoa",
     featured: "Rahbar",
-    details: "Batafsil ma'lumot",
-    backToTeachers: "Barcha o'qituvchilarga qaytish",
-    fullBiography: "To'liq biografiya",
-    mainInfo: "Asosiy ma'lumotlar",
     selectBranch: "Filialni tanlang",
     consultation: "Bepul konsultatsiya olish",
     courses: "Kurslar",
-    additionalInfo:
-      "Bu o'qituvchi haqida savollaringiz bormi? Bepul konsultatsiya orqali barcha savollaringizga javob oling.",
     meetTeacher: "O'qituvchi bilan tanishing?",
     consultationSubtitle: "Bepul konsultatsiya uchun bog'laning",
   },
@@ -115,7 +109,7 @@ export const uz = {
     badge: "Bizning markaz",
     title: "Markaz haqida",
     subtitle: "Professional nemis tili ta'limi va Germaniya imkoniyatlari",
-    p1: "DaF Sprachzentrum M.CH.J — nemis tilini o'qitishga ixtisoslashgan zamonaviy til markazi.\n\nBugungi kunda markaz O'zbekiston bo'ylab 3 ta filialda faoliyat yuritadi va 2022-yildan beri yoshlarga Germaniya ta'lim standartlari asosida sifatli nemis tili ta'limini taqdim etib kelmoqda.",
+    p1: "DaF Sprachzentrum M.CH.J — nemis tilini o'qitishga ixtisoslashgan zamonaviy til markazi.\n\nBugungi kunda markaz O'zbekiston bo'ylab 2 ta filialda faoliyat yuritadi va 2022-yildan beri yoshlarga Germaniya ta'lim standartlari asosida sifatli nemis tili ta'limini taqdim etib kelmoqda.",
     p2: "Farg'ona filialida esa hozirda 650+ nafar yoshlar Goethe, ECL, ÖSD, TestDaF kabi xalqaro sertifikat imtihonlariga tayyorlanib, yuqori natijalar bilan muvaffaqiyat qozonmoqda.",
     stats: {
       branches: "Filiallar",
@@ -201,7 +195,7 @@ export const uz = {
     social: "Ijtimoiy tarmoqlar",
     desc1:
       "DaF Sprachzentrum M.CH.J — nemis tilini o'qitishga ixtisoslashgan zamonaviy til markazi.",
-    desc2: "O'zbekiston bo'ylab 3 ta filial.",
+    desc2: "O'zbekiston bo'ylab 2 ta filial.",
     privacy: "Maxfiylik siyosati",
     rights: "Barcha huquqlar himoyalangan.",
     madeBy: "tomonidan tayyorlandi.",

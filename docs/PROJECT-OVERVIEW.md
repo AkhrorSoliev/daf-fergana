@@ -49,7 +49,6 @@ TELEGRAM_CHAT_ID     # Telegram chat ID (lead xabarnomalar uchun)
 | Blog post | `/blog/[slug]` | Dynamic | Alohida blog maqola |
 | Kurslar | `/kurslar` | Static | Kurs ro'yxati va ro'yxatdan o'tish |
 | O'qituvchilar | `/oqituvchilar` | Static | O'qituvchilar ro'yxati |
-| O'qituvchi | `/oqituvchilar/[slug]` | Dynamic | Alohida o'qituvchi profili |
 | Kutubxona | `/library` | Static | Kitoblar va materiallar |
 | Natijalar | `/natijalar` | Static | Rasm galereyasi (lightbox bilan) |
 | Filiallar | `/filiallar` | Static | Filial manzillari va xaritalar |
