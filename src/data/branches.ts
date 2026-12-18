@@ -35,15 +35,6 @@ export const branches: Branch[] = [
     telegramAdmin: "https://t.me/NamDafsprachzentrum",
     prices: BASE_PRICES,
   },
-  {
-    id: "qarshi",
-    city: { uz: "Qarshi", de: "Karshi" },
-    address: "Qarshi shahri",
-    phones: ["+998 97 294 90 06"],
-    telegramChannel: "https://t.me/daf_qarshi",
-    telegramAdmin: "https://t.me/Laziz_9006",
-    prices: BASE_PRICES,
-  },
 ];
 
 export function mapSearchUrl(city: string, address: string): string {

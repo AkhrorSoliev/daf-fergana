@@ -29,15 +29,9 @@ export const de = {
       "Lernen Sie Deutsch effektiv und mit Freude mit unseren erfahrenen Lehrern",
     badge: "Professionelles Team",
     featured: "Leiter",
-    details: "Weitere Details",
-    backToTeachers: "Zurück zu allen Lehrern",
-    fullBiography: "Vollständige Biografie",
-    mainInfo: "Grundlegende Informationen",
     selectBranch: "Filiale ausw\u00E4hlen",
     consultation: "Kostenlose Beratung erhalten",
     courses: "Kurse",
-    additionalInfo:
-      "Haben Sie Fragen zu diesem Lehrer? Erhalten Sie Antworten auf alle Ihre Fragen mit einer kostenlosen Beratung.",
     meetTeacher: "Lehrer kennenlernen?",
     consultationSubtitle: "Kontaktieren Sie uns für eine kostenlose Beratung",
   },
@@ -115,7 +109,7 @@ export const de = {
     badge: "Unser Zentrum",
     title: "Über das Zentrum",
     subtitle: "Professioneller Deutschunterricht und Chancen in Deutschland",
-    p1: "DaF Sprachzentrum GmbH – ein modernes, auf Deutschunterricht spezialisiertes Sprachzentrum.\n\nDas Zentrum ist heute in 3 Filialen in ganz Usbekistan tätig und bietet seit 2022 qualitativ hochwertigen Deutschunterricht nach deutschen Bildungsstandards.",
+    p1: "DaF Sprachzentrum GmbH – ein modernes, auf Deutschunterricht spezialisiertes Sprachzentrum.\n\nDas Zentrum ist heute in 2 Filialen in ganz Usbekistan tätig und bietet seit 2022 qualitativ hochwertigen Deutschunterricht nach deutschen Bildungsstandards.",
     p2: "In der Filiale Fergana bereiten sich derzeit über 650 junge Menschen auf internationale Zertifikatsprüfungen wie Goethe, ECL, ÖSD und TestDaF vor und erzielen hervorragende Ergebnisse.",
     stats: {
       branches: "Filialen",
@@ -200,7 +194,7 @@ export const de = {
     social: "Soziale Netzwerke",
     desc1:
       "DaF Sprachzentrum GmbH – ein modernes, auf Deutschunterricht spezialisiertes Sprachzentrum.",
-    desc2: "3 Filialen in ganz Usbekistan.",
+    desc2: "2 Filialen in ganz Usbekistan.",
     privacy: "Datenschutz",
     rights: "Alle Rechte vorbehalten.",
     madeBy: "erstellt von.",

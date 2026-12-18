@@ -7,7 +7,6 @@ export type BlogPost = {
   cover: string; // public path to image
   author: {
     name: string;
-    slug?: string; // links to `oqituvchilar/[slug]`
   };
   content: string[]; // paragraphs
 };
@@ -21,7 +20,7 @@ export const posts: BlogPost[] = [
     date: "2025-10-10",
     tags: ["o'rganish", "metodika", "motivatsiya"],
     cover: "/assets/hero-image-1.jpg",
-    author: { name: "Herr Jamsher Murtazoxonov", slug: "herr-jamsher" },
+    author: { name: "Herr Jamsher Murtazoxonov" },
     content: [
       "Nemis tilini o'rganishda eng muhim narsa — izchillik. Har kuni kichik bo'lsa-da, muntazam mashq qilish katta natija beradi.",
       "Reja tuzing: haftaning 5 kuni 30–45 daqiqadan. Kunlar bo'yicha bo'ling: lug'at, grammatika, tinglab tushunish, gapirish va yozish.",
@@ -37,7 +36,7 @@ export const posts: BlogPost[] = [
     date: "2025-10-11",
     tags: ["imtihon", "goethe", "reja"],
     cover: "/assets/hero-image-2.jpg",
-    author: { name: "Frau Feruza Mamazulinova", slug: "frau-feruza" },
+    author: { name: "DaF Sprachzentrum" },
     content: [
       "Darajangizni aniq belgilang va rasmiy namuna topshiriqlar bilan ishlang.",
       "Har bir ko'nikma uchun alohida blok: Lesen, Hören, Schreiben, Sprechen. Har kuni bittasiga urg'u bering.",
@@ -53,7 +52,7 @@ export const posts: BlogPost[] = [
     date: "2025-10-12",
     tags: ["grammatika", "kundalik odat"],
     cover: "/assets/hero-image-3.jpg",
-    author: { name: "Herr Eldor Khaydaraliyev", slug: "herr-eldor" },
+    author: { name: "Herr Eldor Khaydaraliev" },
     content: [
       "Har kuni bitta qoida tanlang va kamida uchta misol tuzing.",
       "Eski gaplarni yangi qoidaga moslab qayta yozing — transformatsiya miyasini faollashtiradi.",

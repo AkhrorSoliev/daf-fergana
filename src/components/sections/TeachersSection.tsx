@@ -38,12 +38,11 @@ export default function TeachersSection() {
             <TeacherCard
               key={tc.slug}
               name={tc.name}
-              photo={teacherPhoto(tc.slug, tc.branch)}
-              role={city ? `${tc.degree} · ${city}${locale === "uz" ? " filiali" : ""}` : tc.degree}
+              photo={teacherPhoto(tc.slug)}
+              role={[tc.degree, city && `${city}${locale === "uz" ? " filiali" : ""}`].filter(Boolean).join(" · ")}
               featured={tc.slug === "herr-jamsher"}
               featuredLabel={t("teachers.featured")}
               tone={TONES[i % TONES.length]}
-              href={`/oqituvchilar/${tc.slug}`}
             />
           );
         })}

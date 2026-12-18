@@ -55,13 +55,7 @@ export default function BlogPostClient({ params }: { params: Promise<{ slug: str
         )}
         <h1 className="text-[length:var(--fs-h1)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance">{post.title}</h1>
         <div className="mt-5 flex items-center gap-2.5 text-[15px] font-medium text-ink-3">
-          {post.author.slug ? (
-            <Link href={`/oqituvchilar/${post.author.slug}`} className="font-semibold text-ink">
-              {post.author.name}
-            </Link>
-          ) : (
-            <span className="font-semibold text-ink">{post.author.name}</span>
-          )}
+          <span className="font-semibold text-ink">{post.author.name}</span>
           <span>·</span>
           <time>{fmt(post.date)}</time>
         </div>
