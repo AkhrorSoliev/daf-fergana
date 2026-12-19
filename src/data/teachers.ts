@@ -32,6 +32,12 @@ export const teachers: Teacher[] = [
     branch: "fergana",
   },
   {
+    slug: "herr-ulugbek",
+    name: "Herr Ulugʻbek Akhmadjonov",
+    degree: "Bachelor",
+    branch: "fergana",
+  },
+  {
     slug: "frau-munisa",
     name: "Frau Munisa Abdurazzakova",
     branch: "fergana",
