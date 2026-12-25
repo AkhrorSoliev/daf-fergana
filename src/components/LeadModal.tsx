@@ -43,7 +43,8 @@ export function LeadModal({
     if (open) {
       setError(null);
       setSubmitting(false);
-      if (defaultBranch) setBranch(defaultBranch);
+      // A general button names no branch: never keep the one picked last time.
+      setBranch(defaultBranch ?? "");
     }
   }, [open, defaultBranch]);
 
