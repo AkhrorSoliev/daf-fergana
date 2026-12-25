@@ -252,6 +252,7 @@ function BranchCard({
   active,
   onSelect,
   callLabel,
+  pausedLabel,
 }: {
   city: string;
   address?: string;
@@ -264,6 +265,8 @@ function BranchCard({
   active?: boolean;
   onSelect?: () => void;
   callLabel: string;
+  /** Set only for a paused branch. */
+  pausedLabel?: string;
 }) {
   const row = (Icon: typeof MapPin, text: string) => (
     <div className={cn("flex items-start gap-2.5 text-[15px] leading-snug font-medium", active ? "text-white/85" : "text-ink-2")}>
@@ -290,6 +293,11 @@ function BranchCard({
           </IconButton>
         )}
       </div>
+      {pausedLabel && (
+        <Badge tone="sun" dot className="self-start">
+          {pausedLabel}
+        </Badge>
+      )}
       <div className="flex flex-col gap-2.5">
         {address && row(MapPin, address)}
         {phone && row(Phone, phone)}

@@ -15,6 +15,7 @@ const branch = {
   id: 2,
   slug: "namangan",
   visible: true,
+  paused: false,
   cityUz: "Namangan",
   cityDe: "Namangan",
   address: "A. Xoʻjayev koʻchasi 38",
@@ -111,6 +112,12 @@ test("visible is true only for the boolean true", () => {
   assert.equal(one({ visible: true })?.visible, true);
 });
 
+test("paused is true only for the boolean true", () => {
+  assert.equal(one({ paused: "true" })?.paused, false);
+  assert.equal(one({ paused: undefined })?.paused, false);
+  assert.equal(one({ paused: true })?.paused, true);
+});
+
 test("reads at most 50 branches", () => {
   const many = Array.from({ length: 60 }, (_, i) => ({ ...branch, id: i + 1 }));
   assert.equal(parseSiteContent({ branches: many })?.length, 50);
@@ -192,6 +199,7 @@ const erpEmpty = (id: number, over: Partial<ErpBranch> = {}): ErpBranch => ({
   id,
   slug: null,
   visible: false,
+  paused: false,
   cityUz: null,
   cityDe: null,
   address: null,
@@ -521,4 +529,27 @@ test("production-shaped answer: ERP with almost nothing filled leaves the site a
   assert.equal(resolveErpBranchId("qarshi", out, env), 3);
   assert.equal(resolveErpBranchId("tashkent", out, env), null);
   assert.deepEqual(real, realBefore);
+});
+
+test("a paused ERP branch marks its base branch, and an added one", () => {
+  const out = mergeBranches(
+    base(),
+    [
+      erpEmpty(2, { paused: true }),
+      erpEmpty(3, {
+        slug: "qarshi",
+        visible: true,
+        paused: true,
+        cityUz: "Qarshi",
+        address: "Nasaf 1",
+        phone: "972949006",
+        telegramChannel: "https://t.me/dafqarshi",
+      }),
+    ],
+    "fergana:1,namangan:2",
+  );
+  assert.deepEqual(
+    out.map((b) => [b.id, b.paused]),
+    [["fergana", undefined], ["namangan", true], ["qarshi", true]],
+  );
 });

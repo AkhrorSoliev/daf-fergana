@@ -12,6 +12,7 @@ import { useLead } from "@/components/LeadProvider";
 import { getCoursesByCategory, type CourseCategory } from "@/data/courses";
 import { useI18n } from "@/i18n/I18nProvider";
 import { useBranches } from "@/components/SiteContentProvider";
+import { PausedNotice } from "@/components/PausedNotice";
 import { useBranchParam } from "@/hooks/useBranchParam";
 import { branchCity } from "@/data/branches";
 import { formatPrice } from "@/lib/site-content-parse";
@@ -67,6 +68,7 @@ export default function CoursesPageClient() {
             }))}
           />
           <p className="text-ink-3">{t(`courses.category.${cat}.desc`)}</p>
+          <PausedNotice branch={branch} />
         </div>
         <div className="kit-grid-4">
           {getCoursesByCategory(cat).map((c) => (

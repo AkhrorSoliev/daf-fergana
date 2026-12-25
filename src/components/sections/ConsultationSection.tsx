@@ -14,6 +14,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 import { formatUzbekPhone, PHONE_PREFIX, PHONE_PATTERN } from "@/utils/phone";
 import { branchCity } from "@/data/branches";
 import { useBranches } from "@/components/SiteContentProvider";
+import { PausedNotice } from "@/components/PausedNotice";
 import { useBranchParam } from "@/hooks/useBranchParam";
 
 const STORAGE_KEY = "daf_consultation_leads";
@@ -68,6 +69,8 @@ export default function ConsultationSection() {
     [branches, selectedBranchId],
   );
 
+  const paused = selectedBranch.paused;
+
   const {
     register,
     handleSubmit,
@@ -110,7 +113,9 @@ export default function ConsultationSection() {
           title:
             data?.reason === "unknown_branch"
               ? t("leadModal.branchChanged")
-              : t("consultation.form.error"),
+              : data?.reason === "branch_paused"
+                ? t("branches.pausedNotice")
+                : t("consultation.form.error"),
         });
       }
     } catch (error) {
@@ -163,52 +168,64 @@ export default function ConsultationSection() {
           noValidate
           className="flex flex-col gap-3.5 rounded-[30px] bg-paper p-[clamp(20px,4vw,32px)] text-ink"
         >
-          <Input
-            label={star(t("consultation.form.firstName"))}
-            required
-            placeholder={t("consultation.form.firstNamePlaceholder")}
-            autoComplete="given-name"
-            error={errors.firstName ? " " : undefined}
-            {...register("firstName")}
-          />
-          <Input
-            label={star(t("consultation.form.lastName"))}
-            required
-            placeholder={t("consultation.form.lastNamePlaceholder")}
-            autoComplete="family-name"
-            error={errors.lastName ? " " : undefined}
-            {...register("lastName")}
-          />
-          <Input
-            label={star(t("consultation.form.phone"))}
-            required
-            type="tel"
-            inputMode="numeric"
-            autoComplete="tel"
-            placeholder={t("consultation.form.phonePlaceholder")}
-            error={errors.phone ? t("consultation.form.phoneFormatError") : undefined}
-            {...register("phone")}
-            value={watch("phone")}
-            onChange={(e) => setValue("phone", formatUzbekPhone(e.target.value), { shouldValidate: true })}
-            onFocus={() => !watch("phone")?.startsWith(PHONE_PREFIX) && setValue("phone", PHONE_PREFIX)}
-          />
+          {!paused && (
+            <>
+              <Input
+                label={star(t("consultation.form.firstName"))}
+                required
+                placeholder={t("consultation.form.firstNamePlaceholder")}
+                autoComplete="given-name"
+                error={errors.firstName ? " " : undefined}
+                {...register("firstName")}
+              />
+              <Input
+                label={star(t("consultation.form.lastName"))}
+                required
+                placeholder={t("consultation.form.lastNamePlaceholder")}
+                autoComplete="family-name"
+                error={errors.lastName ? " " : undefined}
+                {...register("lastName")}
+              />
+              <Input
+                label={star(t("consultation.form.phone"))}
+                required
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel"
+                placeholder={t("consultation.form.phonePlaceholder")}
+                error={errors.phone ? t("consultation.form.phoneFormatError") : undefined}
+                {...register("phone")}
+                value={watch("phone")}
+                onChange={(e) => setValue("phone", formatUzbekPhone(e.target.value), { shouldValidate: true })}
+                onFocus={() => !watch("phone")?.startsWith(PHONE_PREFIX) && setValue("phone", PHONE_PREFIX)}
+              />
+            </>
+          )}
           <NativeSelect
             label={star(t("consultation.form.branch"))}
             required
             placeholder={t("consultation.form.branchPlaceholder")}
             value={selectedBranchId}
             onChange={(e) => setSelectedBranchId(e.target.value)}
-            options={branches.map((b) => ({ value: b.id, label: branchCity(b, locale) }))}
+            options={branches.map((b) => ({
+              value: b.id,
+              label: b.paused
+                ? `${branchCity(b, locale)} (${t("branches.paused").toLowerCase()})`
+                : branchCity(b, locale),
+            }))}
           />
-          {duplicate && (
+          <PausedNotice branch={selectedBranch} />
+          {duplicate && !paused && (
             <p className="rounded-2xl bg-sun-100 px-4 py-3 text-sm font-medium text-sun-ink">
               {t("consultation.form.alreadySent")}
             </p>
           )}
-          <Button type="submit" variant="accent" size="lg" className="w-full" disabled={isSubmitting}>
-            {isSubmitting ? t("consultation.form.sending") : t("consultation.form.submit")}
-            <ArrowRight />
-          </Button>
+          {!paused && (
+            <Button type="submit" variant="accent" size="lg" className="w-full" disabled={isSubmitting}>
+              {isSubmitting ? t("consultation.form.sending") : t("consultation.form.submit")}
+              <ArrowRight />
+            </Button>
+          )}
         </form>
       </div>
     </Section>

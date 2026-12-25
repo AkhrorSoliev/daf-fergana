@@ -383,6 +383,8 @@ export const de = {
     subtitle: "Adressen, Telefonnummern und Karten jeder Filiale",
     otherBranches: "Weitere Filialen",
     openMap: "Auf Karte öffnen",
+    paused: "Vorübergehend geschlossen",
+    pausedNotice: "Diese Filiale ist vorübergehend geschlossen und nimmt keine Anmeldungen an. Sie können eine andere Filiale wählen.",
   },
   afzalliklar: {
     common: {

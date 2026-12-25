@@ -384,6 +384,8 @@ export const uz = {
     subtitle: "Har bir filial manzili, telefon raqamlari va xaritasi bilan",
     otherBranches: "Boshqa filiallar",
     openMap: "Xaritada ochish",
+    paused: "Vaqtincha yopiq",
+    pausedNotice: "Bu filial vaqtincha yopiq, ariza qabul qilinmaydi. Boshqa filialni tanlashingiz mumkin.",
   },
   afzalliklar: {
     common: {
