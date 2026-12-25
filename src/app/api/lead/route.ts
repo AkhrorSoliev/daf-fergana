@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { getBranches } from "@/lib/site-content";
 import { resolveErpBranchId } from "@/lib/lead-branch";
 
+/** What the ERP answers for a paused branch (`BRANCH_NOT_WORKING_MESSAGE` in daf-erp-system). */
+const BRANCH_PAUSED = "Filial vaqtincha ishlamayapti";
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -48,6 +51,13 @@ export async function POST(request: NextRequest) {
 
     if (!resp.ok) {
       const details = await resp.text().catch(() => "");
+      // The page may be older than the pause.
+      if (resp.status === 400 && details.includes(BRANCH_PAUSED)) {
+        return NextResponse.json(
+          { error: "Branch is paused", reason: "branch_paused" },
+          { status: 409 }
+        );
+      }
       console.error("ERP lead error:", resp.status, details);
       return NextResponse.json(
         { error: "Failed to notify", reason: "erp_error" },

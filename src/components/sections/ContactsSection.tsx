@@ -31,6 +31,7 @@ export default function ContactsSection() {
             active={active === b.id}
             onSelect={() => setActive(b.id)}
             callLabel={t("contactsSection.call")}
+            pausedLabel={b.paused ? t("branches.paused") : undefined}
           />
         ))}
       </div>

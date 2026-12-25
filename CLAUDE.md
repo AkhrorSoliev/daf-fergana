@@ -77,6 +77,7 @@ src/
 - `getBranches()` (`src/lib/site-content.ts`, server only) fetches `GET <ERP>/public/website-content` with `x-website-key`, caches it for 10 minutes and parses the answer field by field with zod (`src/lib/site-content-parse.ts`).
 - `src/data/branches.ts` is the BASE branch list, not just a fallback. `mergeBranches()` overlays the ERP on it: every valid ERP field replaces the base field, prices per course type (an empty ERP price keeps the base price). A bad ERP field is ignored on its own — it never discards the branch or the answer.
 - An ERP branch is matched to a base branch by slug, else by `ERP_BRANCH_IDS` (slug wins). An ERP branch the site does not know is appended only when it is marked visible and complete (slug, city, address, phone, Telegram channel). A base branch cannot be hidden from the ERP.
+- A branch paused in the ERP comes with `paused: true`: its card says «Vaqtincha yopiq», and a lead form shows `<PausedNotice>` instead of its fields while that branch is selected. The default branch is the first open one. `/api/lead` answers 409 `branch_paused` when the ERP refuses the lead (a page older than the pause).
 - Any failure (no env, timeout, non-200, a body that is not `{ branches: [...] }`) returns the base list unchanged.
 - The root layout is async and wraps the app in `<SiteContentProvider>`; components read `useBranches()` and never import `branches` directly.
 - Every static route is ISR with a 10-minute revalidate.

@@ -30,6 +30,7 @@ export default function BranchesPageClient() {
                 mapEmbedSrc={b.mapEmbedUrl ?? mapEmbedUrl(city, b.address)}
                 mapTitle={`${t("navbar.branches")}: ${city}`}
                 callLabel={t("contactsSection.call")}
+                pausedLabel={b.paused ? t("branches.paused") : undefined}
               />
             );
           })}

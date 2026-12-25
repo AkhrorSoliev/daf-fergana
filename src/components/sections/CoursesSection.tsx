@@ -11,6 +11,7 @@ import { useLead } from "@/components/LeadProvider";
 import { useI18n } from "@/i18n/I18nProvider";
 import { getCoursesByCategory, type CourseCategory } from "@/data/courses";
 import { useBranches } from "@/components/SiteContentProvider";
+import { PausedNotice } from "@/components/PausedNotice";
 import { useBranchParam } from "@/hooks/useBranchParam";
 import { branchCity } from "@/data/branches";
 import { formatPrice } from "@/lib/site-content-parse";
@@ -58,6 +59,11 @@ export default function CoursesSection() {
           </div>
         }
       />
+      {branch.paused && (
+        <div className="mb-5">
+          <PausedNotice branch={branch} />
+        </div>
+      )}
       <div className="kit-scroll">
         {getCoursesByCategory(cat).map((c) => (
           <CourseCard

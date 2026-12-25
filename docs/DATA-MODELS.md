@@ -74,6 +74,7 @@ Qoida (`mergeBranches()`, `src/lib/site-content-parse.ts`): ERP ma'lumoti asosiy
 - ERP filiali asosiy filialga avval slug bo'yicha, bo'lmasa `ERP_BRANCH_IDS` bo'yicha moslanadi (slug ustun).
 - Sayt bilmaydigan ERP filiali faqat «saytda ko'rsatilsin» belgilangan va to'liq bo'lsa (slug, shahar, manzil, telefon, Telegram kanal) qo'shiladi.
 - Asosiy filialni ERP'dan yashirib bo'lmaydi. ERP javob bermasa yoki javob `{ branches: [...] }` bo'lmasa — asosiy ro'yxat o'zgarishsiz.
+- ERP'da to'xtatilgan filial `paused: true` bilan keladi: kartasida «Vaqtincha yopiq», ariza maydonlari o'rnida izoh. Standart tanlov — birinchi ochiq filial.
 - Build vaqtida `ERP_API_URL` + `ERP_WEBSITE_CONTENT_KEY` kerak; `ERP_BRANCH_IDS` endi ERP ma'lumotini asosiy filialga moslash uchun ham ishlatiladi (ERP'da slug yo'q bo'lsa).
 
 ### Tip (`SiteBranch`, `src/lib/site-content-parse.ts`)
@@ -82,6 +83,7 @@ Qoida (`mergeBranches()`, `src/lib/site-content-parse.ts`): ERP ma'lumoti asosiy
 type SiteBranch = {
   id: string;                    // slug: "fergana", "namangan"
   erpId?: number;                // ERP Branch.id — lid shu filialga ketadi
+  paused?: boolean;              // ERP'da to'xtatilgan filial
   city: { uz: string; de: string };
   name?: string;                 // ixtiyoriy
   address: string;

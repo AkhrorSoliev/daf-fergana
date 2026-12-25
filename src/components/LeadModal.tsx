@@ -10,6 +10,7 @@ import { formatUzbekPhone, PHONE_PREFIX, PHONE_PATTERN } from "@/utils/phone";
 import { useI18n } from "@/i18n/I18nProvider";
 import { branchCity } from "@/data/branches";
 import { useBranches } from "@/components/SiteContentProvider";
+import { PausedNotice } from "@/components/PausedNotice";
 
 type LeadModalProps = {
   open: boolean;
@@ -42,14 +43,17 @@ export function LeadModal({
     if (open) {
       setError(null);
       setSubmitting(false);
-      if (defaultBranch) setBranch(defaultBranch);
+      // A general button names no branch: never keep the one picked last time.
+      setBranch(defaultBranch ?? "");
     }
   }, [open, defaultBranch]);
 
   // A branch id the current list does not have shows as "no selection".
-  const branchId = branches.some((b) => b.id === branch) ? branch : "";
+  const selected = branches.find((b) => b.id === branch);
+  const branchId = selected?.id ?? "";
+  const paused = selected?.paused;
   const valid =
-    firstName.trim() && lastName.trim() && PHONE_PATTERN.test(phone) && branchId;
+    !paused && firstName.trim() && lastName.trim() && PHONE_PATTERN.test(phone) && branchId;
 
   const handleSubmit = async () => {
     if (!valid) {
@@ -75,7 +79,9 @@ export function LeadModal({
         const msg =
           data?.reason === "unknown_branch"
             ? t("leadModal.branchChanged")
-            : t("leadModal.submitError");
+            : data?.reason === "branch_paused"
+              ? t("branches.pausedNotice")
+              : t("leadModal.submitError");
         setError(msg);
         toast({ tone: "error", title: msg });
         setSubmitting(false);
@@ -113,39 +119,43 @@ export function LeadModal({
         }}
         className="flex flex-col gap-3.5"
       >
-        <Input
-          label={t("leadModal.firstName").replace(/\s*\*$/, "")}
-          required
-          value={firstName}
-          onChange={(e) => setFirstName(e.target.value)}
-          placeholder={t("leadModal.firstNamePlaceholder")}
-          disabled={submitting}
-          autoComplete="given-name"
-        />
-        <Input
-          label={t("leadModal.lastName").replace(/\s*\*$/, "")}
-          required
-          value={lastName}
-          onChange={(e) => setLastName(e.target.value)}
-          placeholder={t("leadModal.lastNamePlaceholder")}
-          disabled={submitting}
-          autoComplete="family-name"
-        />
-        <Input
-          label={t("leadModal.phone").replace(/\s*\*$/, "")}
-          required
-          type="tel"
-          inputMode="numeric"
-          value={phone}
-          onChange={(e) => setPhone(formatUzbekPhone(e.target.value))}
-          onFocus={() =>
-            !phone.startsWith(PHONE_PREFIX) && setPhone(PHONE_PREFIX)
-          }
-          placeholder="+998 XX XXX XX XX"
-          disabled={submitting}
-          autoComplete="tel"
-          error={error && !valid ? error : undefined}
-        />
+        {!paused && (
+          <>
+            <Input
+              label={t("leadModal.firstName").replace(/\s*\*$/, "")}
+              required
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+              placeholder={t("leadModal.firstNamePlaceholder")}
+              disabled={submitting}
+              autoComplete="given-name"
+            />
+            <Input
+              label={t("leadModal.lastName").replace(/\s*\*$/, "")}
+              required
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+              placeholder={t("leadModal.lastNamePlaceholder")}
+              disabled={submitting}
+              autoComplete="family-name"
+            />
+            <Input
+              label={t("leadModal.phone").replace(/\s*\*$/, "")}
+              required
+              type="tel"
+              inputMode="numeric"
+              value={phone}
+              onChange={(e) => setPhone(formatUzbekPhone(e.target.value))}
+              onFocus={() =>
+                !phone.startsWith(PHONE_PREFIX) && setPhone(PHONE_PREFIX)
+              }
+              placeholder="+998 XX XXX XX XX"
+              disabled={submitting}
+              autoComplete="tel"
+              error={error && !valid ? error : undefined}
+            />
+          </>
+        )}
         <NativeSelect
           label={t("consultation.form.branch").replace(/\s*\*$/, "")}
           required
@@ -154,18 +164,23 @@ export function LeadModal({
           onChange={(e) => setBranch(e.target.value)}
           options={branches.map((b) => ({
             value: b.id,
-            label: branchCity(b, locale),
+            label: b.paused
+              ? `${branchCity(b, locale)} (${t("branches.paused").toLowerCase()})`
+              : branchCity(b, locale),
           }))}
         />
-        <Button
-          type="submit"
-          variant="accent"
-          size="lg"
-          className="w-full"
-          disabled={submitting || !valid}
-        >
-          {submitting ? t("leadModal.sending") : t("leadModal.submit")}
-        </Button>
+        <PausedNotice branch={selected} />
+        {!paused && (
+          <Button
+            type="submit"
+            variant="accent"
+            size="lg"
+            className="w-full"
+            disabled={submitting || !valid}
+          >
+            {submitting ? t("leadModal.sending") : t("leadModal.submit")}
+          </Button>
+        )}
       </form>
     </Dialog>
   );

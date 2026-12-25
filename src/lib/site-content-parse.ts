@@ -8,6 +8,8 @@ export type SiteBranch = {
   id: string;
   /** ERP Branch.id — where a lead from this branch is sent. */
   erpId?: number;
+  /** Paused in the ERP: marked «Vaqtincha yopiq», takes no application. */
+  paused?: boolean;
   city: { uz: string; de: string };
   name?: string;
   address: string;
@@ -62,6 +64,7 @@ export type ErpBranch = {
   id: number;
   slug: string | null;
   visible: boolean;
+  paused: boolean;
   cityUz: string | null;
   cityDe: string | null;
   address: string | null;
@@ -124,6 +127,7 @@ export function parseSiteContent(json: unknown): ErpBranch[] | null {
       id: id.data,
       slug: field(slugSchema, b.slug),
       visible: b.visible === true,
+      paused: b.paused === true,
       cityUz: field(text(100), b.cityUz),
       cityDe: field(text(100), b.cityDe),
       address: field(text(300), b.address),
@@ -188,6 +192,7 @@ export function mergeBranches(
     return {
       ...b,
       erpId: e.id,
+      ...(e.paused && { paused: true }),
       city: { uz: e.cityUz ?? b.city.uz, de: e.cityDe ?? b.city.de },
       address: e.address ?? b.address,
       phones: e.phone ? [formatPhone(e.phone)] : b.phones,
@@ -209,6 +214,7 @@ export function mergeBranches(
     added.push({
       id: e.slug,
       erpId: e.id,
+      ...(e.paused && { paused: true }),
       city: { uz: e.cityUz, de: e.cityDe ?? e.cityUz },
       address: e.address,
       phones: [formatPhone(e.phone)],
